@@ -205,7 +205,7 @@ const CV={
  h:{profile:['Executive profile','个人简介'],why:['Why Zeekr Benelux','与极氪比荷卢的契合点'],results:['Selected results','主要成果'],strengths:['Leadership strengths','领导优势'],exp:['Professional experience','工作经历'],dealer:['Dealer relationships & Benelux perspective','经销商关系与比荷卢视角'],edu:['Education, languages & tools','教育、语言与工具']},
  profile:[['Automotive executive with 20+ years in international B2B commercial leadership at Nissan, FCA/Stellantis and Leasys. Former CEO and Managing Director with full P&L accountability and a hands-on leadership style. I develop clear plans, build committed teams and turn strategy into measurable results.','拥有20余年国际B2B商业领导经验的汽车行业高管，曾任职于日产、FCA/Stellantis和Leasys。曾任首席执行官及董事总经理，全面负责损益，领导风格务实。我制定清晰的计划，打造敬业的团队，并将战略转化为可衡量的成果。'],
   ['Experienced in Dutch market leadership, pan-European commercial operations and the Benelux organisational approach developed within FCA. I have built dealer and distributor networks from scratch, led market entries such as the Nissan LEAF launch, and know what it takes to give a new premium EV brand commercial credibility, retailer confidence and strong customer support.','熟悉荷兰市场领导、泛欧商业运营以及在FCA形成的比荷卢组织模式。曾从零开始建立经销商和分销网络，主导日产LEAF上市等市场进入项目，深知一个新的高端电动车品牌需要怎样的商业公信力、经销商信心和强有力的客户支持。']],
- tiles:[['+215%',['Nissan NL sales growth','日产荷兰销量增长'],'nissan'],['Recovery',['Fiat NL share 2019–22','菲亚特荷兰份额 2019–22'],'fiat',1],['2,900 → 8,500',['Leasys NL managed fleet','Leasys荷兰在管车队'],'leasys'],['≈ €80M',['Leasys NL turnover, P&L','Leasys荷兰营业额（损益）'],'leasys']],
+ tiles:[['+215%',['Nissan NL sales growth','日产荷兰销量增长'],'nissan'],['Recovery',['Fiat NL share 2019–22','菲亚特荷兰份额 2019–22'],'fiat'],['2,900 → 8,500',['Leasys NL running fleet','Leasys荷兰在管车队'],'leasys']],
  strengths:[['Benelux strategy & execution','比荷卢战略与执行'],['Full P&L ownership','全面损益负责'],['Dealer & service network development','经销商与服务网络建设'],['Market entry & brand launch','市场进入与品牌上市'],['Fleet & corporate sales','车队与企业销售'],['EV adoption','电动车推广']],
  why:[['Long-standing dealer relationships, including several organisations recently appointed by Zeekr in the Netherlands.','长期的经销商关系，包括极氪近期在荷兰任命的多家机构。'],['Networks built from scratch and brands launched, from the Nissan LEAF to Leapmotor market-entry work.','从零建立网络并推出品牌，从日产LEAF到零跑汽车的市场进入工作。'],['Importer, retail-finance and leasing experience across the full value chain.','覆盖完整价值链的进口商、零售金融和租赁经验。']],
  jobs:[
@@ -249,7 +249,7 @@ function render(){
   $('cvBody').innerHTML=`
     <div class="sec">${esc(h.profile[L])}</div>${CV.profile.map(p=>`<p>${esc(p[L])}</p>`).join('')}
     <div class="sec">${esc(h.why[L])}</div><ul>${CV.why.map(b=>`<li>${esc(b[L])}</li>`).join('')}</ul>
-    <div class="sec">${esc(h.results[L])}</div><div class="tiles four">${CV.tiles.map(t=>tile(t[0],t[1][L],t[2],t[3])).join('')}</div>
+    <div class="sec">${esc(h.results[L])}</div><div class="tiles">${CV.tiles.map(t=>tile(t[0],t[1][L],t[2],t[3])).join('')}</div>
     <div class="sec">${esc(h.strengths[L])}</div><div class="chips">${CV.strengths.map(s=>`<span>${esc(s[L])}</span>`).join('')}</div>
     <div class="sec">${esc(h.exp[L])}</div>${CV.jobs.map(j=>`<div class="job"><div class="h"><h3>${esc(j.t[L])}<span>|</span>${esc(j.o)}</h3><div class="d">${j.d}</div></div><div class="i">${esc(j.i[L])}</div>${j.b.length?`<ul>${j.b.map(b=>`<li>${esc(b[L])}</li>`).join('')}</ul>`:''}</div>`).join('')}
     <div class="sec">${esc(h.dealer[L])}</div><p>${esc(CV.dealer[0][L])}</p>
