@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1622);--ink:light-dark(#222222,#e3e9ee);--navy:light-dark(#0F2539,#eef3f7);--blue:light-dark(#124D6C,#8cc6e3);--teal:light-dark(#22637B,#6fb8cf);--grey:light-dark(#5A6470,#9fb0bd);--soft:light-dark(#EEF3F6,#132232);--rule:light-dark(#C9D6DF,#24384b);--hi:#124D6C}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
 html{scroll-padding-top:80px}
@@ -111,7 +111,6 @@ h1,h2,h3,h4{margin:0;color:var(--navy);line-height:1.15}
 .job .d{color:var(--grey);font-style:italic;font-size:15px}
 .job .i{color:#3A4650;font-style:italic;margin:2px 0 6px;font-size:15.5px}
 :root[data-theme=dark] .job .i{color:var(--grey)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .job .i{color:var(--grey)}}
 .cv ul{margin:0;padding-left:20px}
 .cv li{margin:0 0 4px}
 .cv li::marker{color:var(--teal)}
