@@ -141,7 +141,7 @@ window.track=(n,p)=>{try{posthog.capture(n,p)}catch(e){}};
 .tl-axis .yrs span{position:absolute;transform:translateX(-50%)}
 .tl-row{padding:12px 0;border-bottom:1px solid var(--rule)}
 .logo{display:flex;align-items:center;justify-content:center;height:54px;border:1px solid var(--rule);border-radius:10px;background:#fff;font-weight:800;letter-spacing:0.06em;color:var(--navy);font-size:14px;text-align:center;padding:4px 8px}
-.logo img{max-height:40px;max-width:100%;object-fit:contain}
+.logo{gap:10px}.logo img{max-height:40px;max-width:45%;min-width:0;object-fit:contain}.logo img:only-of-type{max-width:100%}.logo small{font-size:12px;letter-spacing:0.06em}
 .tl-main .tt{font-weight:700;color:var(--navy);font-size:15.5px}
 .tl-main .tt span{color:var(--grey);font-weight:400}
 .track{position:relative;height:12px;background:var(--soft);border-radius:6px;margin:8px 0 6px}
@@ -259,7 +259,8 @@ const CV={
       [['Tools','工具'],['Microsoft 365 (Excel, PowerPoint, Teams, Outlook) | Salesforce CRM | Commercial forecasting & reporting','Microsoft 365（Excel、PowerPoint、Teams、Outlook）| Salesforce CRM | 商业预测与报告']]]
 };
 const BR={cadillac:'Cadillac',saab:'Saab',bva:'BVA Automotive',nissan:'Nissan',infiniti:'Nissan · Infiniti',fca:'FCA',fiat:'Fiat · Stellantis',leasys:'Leasys'};
-const LOGO={}; /* key -> 'logos/file.png' once logo files are supplied */
+const LOGO={cadillac:['logos/cadillac.png'],saab:['logos/saab.png'],nissan:['logos/nissan.png'],infiniti:['logos/nissan.png','logos/infiniti.png'],fca:['logos/alfaromeo.png']};
+const CAP={fca:'FCA'};
 const TL=[
  {b:'cadillac',g:0,s:2003,e:2004.99,t:['Manager Fleet Sales & Leasing','车队销售与租赁经理'],o:'Cadillac, Netherlands',d:'2003–2004',k:['Fleet and leasing built from the ground up','从零建立车队与租赁业务']},
  {b:'saab',g:0,s:2003,e:2007.99,t:['Manager Fleet Sales & Leasing','车队销售与租赁经理'],o:'Saab Nederland',d:'2003–2007',k:['Saab Business Group dealer network established','建立萨博商务集团经销商网络']},
@@ -303,7 +304,7 @@ function render(){
     <div class="sec">${esc(h.edu[L])}</div><div class="kv">${CV.edu.map(e=>`<b>${esc(e[0][L])}</b><div>${esc(e[1][L])}</div>`).join('')}</div>`;
   document.querySelectorAll('svg[data-c]').forEach(s=>ro.observe(s));
   const axis=`<div class="tl-axis"><div></div><div class="yrs">${[2003,2007,2011,2015,2019,2023,2027].map(y=>`<span style="left:${pct(y)}%">${y}</span>`).join('')}</div></div>`;
-  const row=r=>`<div class="tl-row"><div class="logo">${LOGO[r.b]?`<img src="${LOGO[r.b]}" alt="${esc(BR[r.b])}">`:esc(BR[r.b])}</div><div class="tl-main"><div class="tt">${esc(r.t[L])} <span>| ${esc(r.o)}</span></div><div class="track"><div class="tbar" style="left:${pct(r.s)}%;width:${(pct(r.e)-pct(r.s)).toFixed(2)}%"></div></div><div class="meta"><span>${r.d}</span><span>${esc(r.k[L])}</span>${r.c?`<a href="#${r.c}">${esc(T.view[L])}</a>`:''}</div></div></div>`;
+  const row=r=>`<div class="tl-row"><div class="logo">${LOGO[r.b]?LOGO[r.b].map(u=>`<img src="${u}" alt="${esc(BR[r.b])}">`).join('')+(CAP[r.b]?`<small>${CAP[r.b]}</small>`:''):esc(BR[r.b])}</div><div class="tl-main"><div class="tt">${esc(r.t[L])} <span>| ${esc(r.o)}</span></div><div class="track"><div class="tbar" style="left:${pct(r.s)}%;width:${(pct(r.e)-pct(r.s)).toFixed(2)}%"></div></div><div class="meta"><span>${r.d}</span><span>${esc(r.k[L])}</span>${r.c?`<a href="#${r.c}">${esc(T.view[L])}</a>`:''}</div></div></div>`;
   $('tlBody').innerHTML=[1,0].map(g=>`<div class="tl-grp">${esc(g?T.grpLead[L]:T.grpPrem[L])}</div>${axis}${TL.filter(r=>r.g===g).slice().reverse().map(row).join('')}`).join('');
   route(false);
 }
