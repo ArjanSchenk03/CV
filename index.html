@@ -56,7 +56,7 @@ window.track=(n,p)=>{try{posthog.capture(n,p)}catch(e){}};
 .head .ct a:hover{color:var(--blue)}
 .head .mt{color:var(--teal);font-weight:700;font-size:13px;letter-spacing:0.14em;margin-top:12px}
 </style>
-<header class="bar"><div class="wrap"><b>ARJAN SCHENK</b><nav><a class="tab" href="#cases" data-v="cases" data-k="tabCases">Cases</a><a class="tab" href="#cv" data-v="cv" data-k="tabCv">CV</a><a class="dl" href="Arjan_Schenk_CV.pdf" download><span data-k="dl">Download CV (PDF)</span></a><button id="lang" type="button" aria-label="Switch language">中文</button></nav></div></header>
+<header class="bar"><div class="wrap"><b>ARJAN SCHENK</b><nav><a class="tab" href="#cases" data-v="cases" data-k="tabCases">Cases</a><a class="tab" href="#cv" data-v="cv" data-k="tabCv">CV</a><a class="tab" href="#timeline" data-v="timeline" data-k="tabTl">Timeline</a><a class="dl" href="Arjan_Schenk_CV.pdf" download><span data-k="dl">Download CV (PDF)</span></a><button id="lang" type="button" aria-label="Switch language">中文</button></nav></div></header>
 <div class="wrap head">
   <div class="nm">ARJAN SCHENK</div>
   <div class="tl" data-k="title">MANAGING DIRECTOR | PREMIUM AUTOMOTIVE | BENELUX LEADERSHIP</div>
@@ -134,6 +134,30 @@ window.track=(n,p)=>{try{posthog.capture(n,p)}catch(e){}};
 <main id="vCv"><div class="wrap cv" id="cvBody"></div></main>
 
 <style>
+#vTl{display:none}
+.tl-axis,.tl-row{display:grid;grid-template-columns:180px minmax(0,1fr);gap:16px;align-items:center}
+.tl-axis{margin:8px 0 6px;color:var(--grey);font-size:12.5px}
+.tl-axis .yrs{position:relative;height:18px}
+.tl-axis .yrs span{position:absolute;transform:translateX(-50%)}
+.tl-row{padding:12px 0;border-bottom:1px solid var(--rule)}
+.logo{display:flex;align-items:center;justify-content:center;height:54px;border:1px solid var(--rule);border-radius:10px;background:#fff;font-weight:800;letter-spacing:0.06em;color:var(--navy);font-size:14px;text-align:center;padding:4px 8px}
+.logo img{max-height:40px;max-width:100%;object-fit:contain}
+.tl-main .tt{font-weight:700;color:var(--navy);font-size:15.5px}
+.tl-main .tt span{color:var(--grey);font-weight:400}
+.track{position:relative;height:12px;background:var(--soft);border-radius:6px;margin:8px 0 6px}
+.tbar{position:absolute;top:0;bottom:0;border-radius:6px;background:var(--blue)}
+.tl-main .meta{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13.5px;color:var(--grey)}
+.tl-main .meta a{color:var(--teal);font-weight:700}
+.tl-grp{color:var(--teal);font-weight:700;font-size:13px;letter-spacing:0.06em;text-transform:uppercase;margin:26px 0 0}
+@media(max-width:640px){.tl-axis{display:none}.tl-row{grid-template-columns:96px minmax(0,1fr);gap:12px}.logo{height:46px;font-size:12px}}
+</style>
+<main id="vTl"><div class="wrap">
+  <div class="sec" data-k="secTl">Career timeline</div>
+  <p class="lede" data-k="tlLede">Twenty years in automotive: from premium brands and fleet sales to managing director and CEO.</p>
+  <div id="tlBody"></div>
+</div></main>
+
+<style>
 footer{margin-top:40px;padding:28px 0 48px;border-top:1px solid var(--rule);color:var(--grey);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 footer a{color:var(--blue);font-weight:600}
@@ -152,6 +176,7 @@ const T={
  impact:['My impact','本人贡献'],
  toCv:['View full CV →','查看完整简历 →'],toCases:['View selected cases →','查看精选案例 →'],
  btn:['中文','English'],
+ tabTl:['Timeline','时间线'],secTl:['Career timeline','职业时间线'],tlLede:['Twenty years in automotive: from premium brands and fleet sales to managing director and CEO.','二十年汽车行业生涯：从高端品牌和车队销售，到董事总经理和首席执行官。'],grpPrem:['Premium brands & fleet','高端品牌与车队'],grpLead:['Leadership & P&L','领导与损益'],
  dl:['Download CV (PDF)','下载简历（PDF）']
 };
 const C=[
@@ -233,6 +258,20 @@ const CV={
       [['Languages','语言'],['Dutch: native | English: fluent | German: professional | French: working knowledge | Spanish: basic','荷兰语：母语 | 英语：流利 | 德语：专业水平 | 法语：工作水平 | 西班牙语：基础']],
       [['Tools','工具'],['Microsoft 365 (Excel, PowerPoint, Teams, Outlook) | Salesforce CRM | Commercial forecasting & reporting','Microsoft 365（Excel、PowerPoint、Teams、Outlook）| Salesforce CRM | 商业预测与报告']]]
 };
+const BR={cadillac:'Cadillac',saab:'Saab',bva:'BVA Automotive',nissan:'Nissan',infiniti:'Nissan · Infiniti',fca:'FCA',fiat:'Fiat · Stellantis',leasys:'Leasys'};
+const LOGO={}; /* key -> 'logos/file.png' once logo files are supplied */
+const TL=[
+ {b:'cadillac',g:0,s:2003,e:2004.99,t:['Manager Fleet Sales & Leasing','车队销售与租赁经理'],o:'Cadillac, Netherlands',d:'2003–2004',k:['Fleet and leasing built from the ground up','从零建立车队与租赁业务']},
+ {b:'saab',g:0,s:2003,e:2007.99,t:['Manager Fleet Sales & Leasing','车队销售与租赁经理'],o:'Saab Nederland',d:'2003–2007',k:['Saab Business Group dealer network established','建立萨博商务集团经销商网络']},
+ {b:'saab',g:0,s:2007,e:2009.99,t:['Director Sales & Aftersales','销售与售后总监'],o:'Saab Nederland',d:'2007–2009',k:['≈ 45 dealers and authorised repairers','约45家经销商和授权维修商']},
+ {b:'bva',g:0,s:2009,e:2012.99,t:['Founder & Managing Director','创始人兼董事总经理'],o:'BVA Automotive',d:'2009–2012',k:['0 → ≈ 100 vehicles auctioned per week','从零到每周拍卖约100辆']},
+ {b:'nissan',g:1,s:2012,e:2017.99,t:['Corporate Sales Director','企业销售总监'],o:'Nissan Netherlands',d:'2012–2017',k:['+215% sales growth','销量增长215%'],c:'nissan'},
+ {b:'infiniti',g:1,s:2017,e:2019.99,t:['Corporate Sales Director EMEA','欧洲、中东及非洲区企业销售总监'],o:'Nissan & Infiniti Europe, Paris',d:'2017–2019',k:['Pan-European fleet strategy incl. Infiniti','泛欧车队战略（含英菲尼迪）']},
+ {b:'fca',g:1,s:2019,e:2021.99,t:['Managing Director','董事总经理'],o:'FCA Netherlands',d:'2019–2021',k:['5 brands · ≈ 190 employees · ≈ €300M','5个品牌 · 约190名员工 · 约3亿欧元']},
+ {b:'fiat',g:1,s:2021,e:2022.99,t:['Managing Director','董事总经理'],o:'Fiat Netherlands / Stellantis',d:'2021–2022',k:['Fiat market share: decline reversed','菲亚特市场份额：扭转下滑'],c:'fiat'},
+ {b:'leasys',g:1,s:2022,e:2026.99,t:['CEO & Statutory Director','首席执行官兼法定董事'],o:'Leasys Netherlands',d:'2022–2026',k:['Fleet 2,900 → 8,500 · ≈ €80M','车队 2,900 → 8,500 · 约8000万欧元'],c:'leasys'}
+];
+const Y0=2003,Y1=2027,pct=y=>((y-Y0)/(Y1-Y0)*100).toFixed(2);
 let L=0;
 try{L=localStorage.getItem('as-lang')==='zh'?1:0}catch(e){}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -263,6 +302,9 @@ function render(){
     <div class="sec">${esc(h.dealer[L])}</div><p>${esc(CV.dealer[L])}</p>
     <div class="sec">${esc(h.edu[L])}</div><div class="kv">${CV.edu.map(e=>`<b>${esc(e[0][L])}</b><div>${esc(e[1][L])}</div>`).join('')}</div>`;
   document.querySelectorAll('svg[data-c]').forEach(s=>ro.observe(s));
+  const axis=`<div class="tl-axis"><div></div><div class="yrs">${[2003,2007,2011,2015,2019,2023,2027].map(y=>`<span style="left:${pct(y)}%">${y}</span>`).join('')}</div></div>`;
+  const row=r=>`<div class="tl-row"><div class="logo">${LOGO[r.b]?`<img src="${LOGO[r.b]}" alt="${esc(BR[r.b])}">`:esc(BR[r.b])}</div><div class="tl-main"><div class="tt">${esc(r.t[L])} <span>| ${esc(r.o)}</span></div><div class="track"><div class="tbar" style="left:${pct(r.s)}%;width:${(pct(r.e)-pct(r.s)).toFixed(2)}%"></div></div><div class="meta"><span>${r.d}</span><span>${esc(r.k[L])}</span>${r.c?`<a href="#${r.c}">${esc(T.view[L])}</a>`:''}</div></div></div>`;
+  $('tlBody').innerHTML=[1,0].map(g=>`<div class="tl-grp">${esc(g?T.grpLead[L]:T.grpPrem[L])}</div>${axis}${TL.filter(r=>r.g===g).slice().reverse().map(row).join('')}`).join('');
   route(false);
 }
 function draw(svg){
@@ -293,16 +335,16 @@ function draw(svg){
   svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=g;
 }
 function route(scroll){
-  const h=location.hash.slice(1),cv=h==='cv';
-  $('vCv').style.display=cv?'block':'none';$('vCases').style.display=cv?'none':'block';
-  document.querySelectorAll('.tab').forEach(t=>{if((t.dataset.v==='cv')===cv)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')});
+  const h=location.hash.slice(1),v=h==='cv'||h==='timeline'?h:'cases',cv=v!=='cases';
+  $('vCv').style.display=v==='cv'?'block':'none';$('vTl').style.display=v==='timeline'?'block':'none';$('vCases').style.display=cv?'none':'block';
+  document.querySelectorAll('.tab').forEach(t=>{if(t.dataset.v===v)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')});
   $('swap').textContent=cv?T.toCases[L]:T.toCv[L];$('swap').href=cv?'#cases':'#cv';
   if(cv&&scroll)scrollTo(0,0);
   else if(scroll&&h&&h!=='cases'){const el=$(h);if(el)el.scrollIntoView()}
   else if(scroll&&h==='cases')$('vCases').scrollIntoView();
   if(!cv)document.querySelectorAll('svg[data-c]').forEach(draw);
 }
-addEventListener('hashchange',()=>{route(true);const h=location.hash.slice(1);if(h)track(h==='cv'?'cv_tab_viewed':'case_viewed',{case:h})});
+addEventListener('hashchange',()=>{route(true);const h=location.hash.slice(1);if(h)track(h==='cv'?'cv_tab_viewed':h==='timeline'?'timeline_viewed':'case_viewed',{case:h})});
 if(location.hash.length>1){const h=location.hash.slice(1);track(h==='cv'?'cv_tab_viewed':'case_viewed',{case:h,from:'direct_link'})}
 document.addEventListener('click',e=>{if(e.target.closest('.dl'))track('cv_pdf_downloaded')});
 $('lang').addEventListener('click',()=>{L=1-L;track('language_switched',{to:L?'zh':'en'});try{localStorage.setItem('as-lang',L?'zh':'en')}catch(e){}render()});
